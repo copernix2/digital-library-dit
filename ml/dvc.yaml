@@ -1,0 +1,24 @@
+stages:
+  preprocess:
+    cmd: python ml/preprocess.py
+    deps:
+      - ml/preprocess.py
+      - ml/data/loans.csv
+    outs:
+      - ml/data/processed_loans.csv
+
+  train:
+    cmd: python ml/train.py
+    deps:
+      - ml/train.py
+      - ml/data/processed_loans.csv
+    outs:
+      - ml/model.pkl
+
+  evaluate:
+    cmd: python ml/evaluate.py
+    deps:
+      - ml/evaluate.py
+      - ml/model.pkl
+    outs:
+      - ml/metrics.json
